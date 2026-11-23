@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FAQS } from "@/components/marketing/faq-data";
+import { Gloss } from "@/components/marketing/gloss/gloss";
 import {
   Accordion,
   AccordionContent,
@@ -13,7 +14,12 @@ export const metadata: Metadata = { title: "FAQ" };
 export default function FaqPage() {
   return (
     <div className="container max-w-3xl py-20">
-      <h1 className="text-4xl font-semibold sm:text-5xl">Questions</h1>
+      <Gloss
+        as="h1"
+        className="text-[2.75rem] leading-none text-balance sm:text-6xl"
+      >
+        Questions
+      </Gloss>
       <p className="mt-4 text-lg text-muted-foreground">
         Can't find your answer?{" "}
         <Link

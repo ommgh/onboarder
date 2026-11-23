@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Gloss } from "@/components/marketing/gloss/gloss";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "About" };
@@ -7,9 +8,12 @@ export const metadata: Metadata = { title: "About" };
 export default function AboutPage() {
   return (
     <div className="container max-w-3xl py-20">
-      <h1 className="text-4xl leading-[1.1] font-semibold text-balance sm:text-5xl">
+      <Gloss
+        as="h1"
+        className="text-[2.75rem] leading-none text-balance sm:text-6xl"
+      >
         Built for the shop at the end of your street.
-      </h1>
+      </Gloss>
       <div className="mt-10 space-y-6 text-lg leading-relaxed text-muted-foreground">
         <p>
           India has more than a crore neighbourhood shops. They know their

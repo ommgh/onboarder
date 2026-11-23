@@ -32,10 +32,8 @@ export function Navbar() {
     <header className="sticky top-0 z-40 px-3 pt-3">
       <div
         className={cn(
-          "mx-auto max-w-5xl rounded-2xl border transition-all duration-300",
-          scrolled || open
-            ? "border-border bg-card/85 shadow-soft backdrop-blur-md"
-            : "border-transparent bg-transparent",
+          "mx-auto max-w-5xl rounded-2xl transition-all duration-300",
+          scrolled || open ? "emboss" : "bg-transparent",
         )}
       >
         <div className="flex h-14 items-center justify-between pr-2 pl-4">
@@ -51,7 +49,7 @@ export function Navbar() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="rounded-lg px-3 py-1.5 font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="rounded-full px-3 py-1.5 font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 {l.label}
               </Link>
@@ -59,15 +57,15 @@ export function Navbar() {
           </nav>
           <div className="hidden items-center gap-2 md:flex">
             {signedIn ? (
-              <Button asChild>
+              <Button asChild className="rounded-full [box-shadow:none]">
                 <Link href="/dashboard">Open dashboard</Link>
               </Button>
             ) : (
               <>
-                <Button asChild variant="ghost">
+                <Button asChild variant="ghost" className="rounded-full">
                   <Link href="/auth/login">Log in</Link>
                 </Button>
-                <Button asChild>
+                <Button asChild className="rounded-full [box-shadow:none]">
                   <Link href="/auth/register">Start free</Link>
                 </Button>
               </>
@@ -83,7 +81,7 @@ export function Navbar() {
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
-        <div className={cn("border-t md:hidden", open ? "block" : "hidden")}>
+        <div className={cn("crease md:hidden", open ? "block" : "hidden")}>
           <nav className="flex flex-col px-4 py-2">
             {LINKS.map((l) => (
               <Link

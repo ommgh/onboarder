@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Montserrat, Noto_Sans_Devanagari } from "next/font/google";
+import { Geist, Geist_Mono, Noto_Sans_Devanagari } from "next/font/google";
 import Script from "next/script";
 import { SessionProvider } from "next-auth/react";
 import { auth } from "@/auth";
@@ -9,9 +9,9 @@ import { Toaster } from "@/components/ui/sonner";
 import { appUrl } from "@/lib/config";
 import "@/styles/globals.css";
 
-const montserrat = Montserrat({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-montserrat",
+  variable: "--font-geist",
 });
 const geistMono = Geist_Mono({
   subsets: ["latin"],
@@ -73,8 +73,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f5ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#121812" },
+    { media: "(prefers-color-scheme: light)", color: "#f1ede5" },
+    { media: "(prefers-color-scheme: dark)", color: "#13231b" },
   ],
 };
 
@@ -87,7 +87,7 @@ export default async function RootLayout({
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <body
-        className={`${montserrat.variable} ${geistMono.variable} ${devanagari.variable} font-sans`}
+        className={`${geist.variable} ${geistMono.variable} ${devanagari.variable} font-sans`}
       >
         <SessionProvider session={session}>
           <ThemeProvider

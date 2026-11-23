@@ -1,13 +1,10 @@
-import {
-  Barcode,
-  Check,
-  MessageCircle,
-  ShoppingBag,
-  Sparkles,
-  Store,
-  Truck,
-} from "lucide-react";
+import { Check, MessageCircle, ShoppingBag, Store, Truck } from "lucide-react";
 import { LogoMark } from "@/components/brand/logo";
+import {
+  BlindPattern,
+  GlossCorners,
+  GlossFace,
+} from "@/components/marketing/gloss/shapes";
 import { cn } from "@/lib/utils";
 
 const BARCODE_BARS = Array.from({ length: 28 }, (_, n) => ({
@@ -52,14 +49,9 @@ export function ScanQueueVisual({ className }: { className?: string }) {
     },
   ];
   return (
-    <div
-      className={cn(
-        "overflow-hidden rounded-2xl border bg-card shadow-soft",
-        className,
-      )}
-    >
+    <div className={cn("insert overflow-hidden rounded-2xl", className)}>
       <div className="relative h-36 overflow-hidden bg-forest">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,oklch(0.36_0.05_148)_0,transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,#335a46_0,transparent_70%)]" />
         <div className="absolute top-1/2 left-1/2 flex h-20 w-56 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-lg border-2 border-white/70">
           <div className="flex gap-[3px]">
             {BARCODE_BARS.map((bar) => (
@@ -70,7 +62,7 @@ export function ScanQueueVisual({ className }: { className?: string }) {
               />
             ))}
           </div>
-          <span className="absolute inset-x-2 top-1 h-0.5 animate-scan bg-[oklch(0.82_0.17_140)] shadow-[0_0_14px_3px] shadow-[oklch(0.82_0.17_140)]/70 [--scan-distance:72px]" />
+          <span className="absolute inset-x-2 top-1 h-0.5 animate-scan bg-lime [--scan-distance:72px]" />
         </div>
         <span className="absolute bottom-2 left-3 rounded bg-black/40 px-2 py-0.5 font-mono text-[10px] text-white/75">
           scanning shelf 3 · Biscuits
@@ -127,132 +119,131 @@ export function ScanQueueVisual({ className }: { className?: string }) {
   );
 }
 
-/* ---------- Hero float cards ---------- */
+/* ---------- Hero ---------- */
 
-function FloatCard({
-  className,
-  tilt,
-  children,
-}: {
-  className?: string;
-  tilt: number;
-  children: React.ReactNode;
-}) {
+/** The mark at work: the scanner frame over a packet, and where it goes next. */
+export function HeroScan({ className }: { className?: string }) {
   return (
     <div
-      aria-hidden
-      className={cn("absolute hidden animate-float xl:block", className)}
-      style={{ "--tilt": `${tilt}deg` } as React.CSSProperties}
+      className={cn(
+        "pine flex flex-col gap-8 rounded-3xl p-6 sm:p-9",
+        className,
+      )}
     >
-      {/* the stacked "sheet" behind, like a pad of slips */}
-      <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-2xl border bg-card/60" />
-      <div className="relative w-52 rounded-2xl border bg-card p-4 shadow-soft">
-        {children}
+      <BlindPattern className="max-sm:hidden" />
+      <div
+        data-clear
+        className="flex items-center justify-between gap-4 text-[15px]"
+      >
+        <span>Shelf 3, Salt &amp; spices</span>
+        <span className="rounded-full bg-lime px-3 py-1 text-sm font-medium text-lime-foreground">
+          Scanning
+        </span>
+      </div>
+      <div data-clear className="mx-auto w-full max-w-[19rem]">
+        <div className="relative p-6 sm:p-7">
+          <GlossCorners />
+          <div className="insert rounded-2xl px-5 pt-5 pb-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="text-lg leading-tight font-medium tracking-tight">
+                  Tata Salt Iodised
+                </div>
+                <div className="mt-0.5 text-sm text-muted-foreground">1 kg</div>
+              </div>
+              <div className="text-lg font-medium tracking-tight tabular">
+                ₹28
+              </div>
+            </div>
+            <div className="relative mt-5 flex h-20 gap-[3px]">
+              {BARCODE_BARS.map((bar) => (
+                <span
+                  key={bar.id}
+                  className="bg-foreground"
+                  style={{ flexGrow: bar.width }}
+                />
+              ))}
+              <span className="absolute -inset-x-3 top-0 h-[3px] animate-scan rounded-full bg-lime shadow-[0_0_0_1px_#213f30] [--scan-distance:77px]" />
+            </div>
+            <div className="mt-2 text-center font-mono text-xs tracking-[0.18em] text-muted-foreground">
+              8904043901015
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-clear>
+        <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[15px]">
+          {["ONDC", "Storefront", "Shopify", "Amazon.in"].map((c) => (
+            <li key={c} className="flex items-center gap-1.5">
+              <Check className="size-4 text-lime" strokeWidth={2.5} /> {c}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
 }
 
-const BARS = [38, 62, 30, 74, 52, 88, 66, 94];
+/* ---------- Lanes ---------- */
 
-export function HeroScannedCard({ className }: { className?: string }) {
+const STAPLES = [
+  ["Toor Dal", "तूर दाल", "₹160", true],
+  ["Basmati Rice", "बासमती चावल", "₹120", true],
+  ["Chana Dal", "चना दाल", "₹110", true],
+  ["Sugar", "चीनी", "₹46", true],
+  ["Jeera", "जीरा", "₹640", false],
+  ["Haldi Powder", "हल्दी", "₹280", false],
+] as const;
+
+export function LooseVisual() {
   return (
-    <FloatCard tilt={-8} className={className}>
-      <div className="text-sm font-semibold">Scanned</div>
-      <div className="text-xs text-muted-foreground">This morning</div>
-      <div className="mt-3 flex h-16 items-end gap-1.5">
-        {BARS.map((h, i) => (
-          <span
-            key={h}
-            className={cn(
-              "w-full rounded-full",
-              i % 2 ? "bg-primary" : "bg-sage/70",
-            )}
-            style={{ height: `${h}%` }}
-          />
+    <div className="insert overflow-hidden rounded-2xl">
+      <div className="flex items-center justify-between border-b px-4 py-3">
+        <div className="text-sm font-semibold">Loose staples</div>
+        <span className="text-xs text-muted-foreground">4 of 112 selected</span>
+      </div>
+      <ul className="divide-y">
+        {STAPLES.map(([en, hi, rate, on], i) => (
+          <li
+            key={en}
+            className="flex items-center gap-3 px-4 py-2.5"
+            style={{ animation: `fade-in 0.4s ${0.1 + i * 0.08}s both` }}
+          >
+            <span
+              className={cn(
+                "grid size-5 shrink-0 place-items-center rounded-md border",
+                on
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "bg-card",
+              )}
+            >
+              {on ? <Check className="size-3" strokeWidth={3} /> : null}
+            </span>
+            <div className="min-w-0 flex-1 text-sm">
+              <span className="font-medium">{en}</span>{" "}
+              <span lang="hi" className="text-muted-foreground">
+                {hi}
+              </span>
+            </div>
+            <span
+              className={cn(
+                "rounded-md border px-2 py-0.5 text-xs tabular",
+                on ? "bg-card" : "border-dashed text-muted-foreground",
+              )}
+            >
+              {rate} / kg
+            </span>
+          </li>
         ))}
-      </div>
-      <div className="mt-3 flex items-baseline justify-between">
-        <span className="text-xl font-semibold tabular">212</span>
-        <span className="text-xs font-medium text-primary">items · 41 min</span>
-      </div>
-    </FloatCard>
-  );
-}
-
-export function HeroOrdersCard({ className }: { className?: string }) {
-  return (
-    <FloatCard tilt={7} className={className}>
-      <div className="text-sm font-semibold">ONDC orders</div>
-      <div className="text-xs text-muted-foreground">First week</div>
-      <svg viewBox="0 0 160 56" className="mt-3 h-14 w-full" aria-hidden="true">
-        <path
-          d="M0 44 L18 38 L34 42 L52 28 L70 34 L88 20 L106 26 L124 12 L142 18 L160 6"
-          fill="none"
-          stroke="var(--primary)"
-          strokeWidth="2.25"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M0 44 L18 38 L34 42 L52 28 L70 34 L88 20 L106 26 L124 12 L142 18 L160 6 V56 H0 Z"
-          fill="var(--primary)"
-          opacity="0.08"
-        />
-      </svg>
-      <div className="mt-2 flex items-baseline justify-between">
-        <span className="text-xl font-semibold tabular">₹14,820</span>
-        <span className="text-xs font-medium text-primary">+38 orders</span>
-      </div>
-    </FloatCard>
-  );
-}
-
-/* ---------- Lane visuals ---------- */
-
-export function LanePackaged() {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="grid size-16 shrink-0 place-items-center rounded-xl border bg-card">
-        <Barcode className="size-8 text-foreground/70" />
-      </div>
-      <Arrow />
-      <div className="min-w-0 flex-1 rounded-xl border bg-card p-3 text-xs">
-        <div className="font-medium">Surf Excel Easy Wash 1 kg</div>
-        <div className="mt-1 flex justify-between text-muted-foreground">
-          <span>Brand · size · photo</span>
-          <span className="font-medium text-foreground">₹140</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function LaneLoose() {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="shrink-0 rounded-xl border bg-card px-3 py-2 text-xs">
-        <div className="font-medium">
-          Toor Dal{" "}
-          <span lang="hi" className="text-muted-foreground">
-            तूर दाल
-          </span>
-        </div>
-        <div className="mt-0.5 text-muted-foreground">₹160 / kg</div>
-      </div>
-      <Arrow />
-      <div className="flex flex-1 flex-wrap gap-1.5">
-        {[
-          ["500 g", "₹80"],
-          ["1 kg", "₹160"],
-          ["5 kg", "₹800"],
-        ].map(([s, p]) => (
+      </ul>
+      <div className="flex flex-wrap gap-1.5 border-t bg-muted/60 px-4 py-3 text-xs">
+        <span className="mr-1 text-muted-foreground">Pack sizes</span>
+        {["250 g", "500 g", "1 kg", "5 kg"].map((s) => (
           <span
             key={s}
-            className="rounded-md border border-sage bg-secondary px-2 py-1 text-xs"
+            className="rounded-full border border-sage/60 bg-secondary px-2 py-0.5 font-medium text-secondary-foreground"
           >
-            <span className="font-medium">{s}</span>{" "}
-            <span className="tabular text-muted-foreground">{p}</span>
+            {s}
           </span>
         ))}
       </div>
@@ -260,41 +251,76 @@ export function LaneLoose() {
   );
 }
 
-export function LaneHandmade() {
+/** A block-printed kurta, drawn once and shot twice. */
+function Kurta({ className }: { className?: string }) {
   return (
-    <div className="flex items-center gap-3">
-      <div className="relative size-16 shrink-0 overflow-hidden rounded-xl border bg-[repeating-linear-gradient(45deg,#d6c7b0_0,#d6c7b0_6px,#c9b79c_6px,#c9b79c_12px)]">
-        <span className="absolute inset-x-3 inset-y-2 rounded-sm bg-[#8b3a2b]" />
-      </div>
-      <Arrow />
-      <div className="relative size-16 shrink-0 overflow-hidden rounded-xl border bg-gradient-to-b from-[#f7f3ec] to-[#ece4d6]">
-        <span className="absolute inset-x-4 top-2 bottom-3 rounded-sm bg-[#8b3a2b] shadow-[0_6px_10px_-4px_rgba(0,0,0,0.4)]" />
-        <Sparkles className="absolute top-1 right-1 size-3.5 text-primary" />
-      </div>
-      <div className="min-w-0 flex-1 text-xs text-muted-foreground">
-        <div className="font-medium text-foreground">
-          Block-print Cotton Kurta
-        </div>
-        Title, description and studio photo, written for you.
-      </div>
-    </div>
+    <svg viewBox="0 0 120 140" className={className} aria-hidden="true">
+      <defs>
+        <pattern
+          id="block-print"
+          width="12"
+          height="12"
+          patternUnits="userSpaceOnUse"
+        >
+          <path d="M6 2.5 8 6 6 9.5 4 6Z" fill="#f3d9b1" />
+          <circle cx="0" cy="0" r="1" fill="#f3d9b1" />
+          <circle cx="12" cy="0" r="1" fill="#f3d9b1" />
+          <circle cx="0" cy="12" r="1" fill="#f3d9b1" />
+          <circle cx="12" cy="12" r="1" fill="#f3d9b1" />
+        </pattern>
+        <path
+          id="kurta-cut"
+          d="M44 8 L30 14 L4 62 L20 72 L34 50 L28 134 L92 134 L86 50 L100 72 L116 62 L90 14 L76 8 C72 18 48 18 44 8Z"
+        />
+      </defs>
+      <use href="#kurta-cut" fill="#8b3a2b" />
+      <use href="#kurta-cut" fill="url(#block-print)" opacity="0.75" />
+      <path
+        d="M44 8C48 18 72 18 76 8M60 16v34M29 124h62M8 57l15 9M112 57l-15 9"
+        fill="none"
+        stroke="#f3d9b1"
+        strokeWidth="2"
+      />
+    </svg>
   );
 }
 
-function Arrow() {
+export function HandmadeVisual() {
   return (
-    <svg
-      viewBox="0 0 24 12"
-      className="w-6 shrink-0 text-muted-foreground"
-      aria-hidden="true"
-    >
-      <path
-        d="M0 6h20m-5-5 5 5-5 5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-    </svg>
+    <div className="insert overflow-hidden rounded-2xl p-4">
+      <div className="grid grid-cols-2 gap-3">
+        <figure>
+          <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-xl bg-[repeating-linear-gradient(92deg,#b99f7c_0,#b99f7c_14px,#b0956f_14px,#b0956f_15px)]">
+            <Kurta className="w-[74%] -rotate-6 brightness-[0.82] saturate-[0.8]" />
+          </div>
+          <figcaption className="mt-2 text-xs text-muted-foreground">
+            Your phone photo
+          </figcaption>
+        </figure>
+        <figure>
+          <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-xl bg-[#e9e2d5]">
+            <Kurta className="w-[78%] drop-shadow-[0_10px_10px_rgb(60_40_20/0.28)]" />
+          </div>
+          <figcaption className="mt-2 text-xs text-muted-foreground">
+            Studio shot
+          </figcaption>
+        </figure>
+      </div>
+      <div className="mt-4 rounded-xl border bg-muted/50 p-3 text-sm">
+        <div className="font-semibold">Hand Block-Printed Cotton Kurta</div>
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+          Breathable cotton, printed by hand in Sanganer with natural dyes.
+          Relaxed fit, three-quarter sleeves.
+        </p>
+        <div className="mt-2 flex gap-1.5 text-[11px]">
+          {["Women · Kurtas", "Cotton", "₹1,450"].map((t) => (
+            <span key={t} className="rounded-md border bg-card px-1.5 py-0.5">
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -302,13 +328,13 @@ function Arrow() {
 
 const HUB = [
   { icon: Store, label: "ONDC", angle: -90 },
-  { icon: MessageCircle, label: "WhatsApp store", angle: -18 },
+  { icon: MessageCircle, label: "WhatsApp", angle: -18 },
   { icon: ShoppingBag, label: "Shopify", angle: 54 },
   { icon: Truck, label: "Amazon.in", angle: 126 },
   { icon: Truck, label: "Flipkart", angle: 198 },
 ];
 
-/** One catalog in the middle, channels around it, data flowing out along dashed spokes. */
+/** One catalog in the middle, channels pressed into the board around it. */
 export function ChannelHub({ className }: { className?: string }) {
   const R = 42; // percent of half-size
   return (
@@ -318,8 +344,7 @@ export function ChannelHub({ className }: { className?: string }) {
         className,
       )}
     >
-      <div className="absolute inset-[14%] rounded-full border border-dashed border-sage/80" />
-      <div className="absolute inset-[30%] rounded-full bg-secondary/60" />
+      <div className="deboss absolute inset-[8%] rounded-full" />
       <svg
         viewBox="-50 -50 100 100"
         className="absolute inset-0 size-full"
@@ -330,12 +355,12 @@ export function ChannelHub({ className }: { className?: string }) {
           return (
             <line
               key={h.label}
-              x1={Math.cos(a) * 9}
-              y1={Math.sin(a) * 9}
-              x2={Math.cos(a) * (R - 5)}
-              y2={Math.sin(a) * (R - 5)}
-              stroke="var(--primary)"
-              strokeOpacity="0.55"
+              x1={Math.cos(a) * 13}
+              y1={Math.sin(a) * 13}
+              x2={Math.cos(a) * (R - 15)}
+              y2={Math.sin(a) * (R - 15)}
+              stroke="var(--lime)"
+              strokeOpacity="0.7"
               strokeWidth="0.5"
               strokeDasharray="2 2"
               className="animate-dash"
@@ -344,9 +369,9 @@ export function ChannelHub({ className }: { className?: string }) {
         })}
       </svg>
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-        <span className="absolute inset-0 animate-pulse-ring rounded-2xl bg-primary/25" />
-        <div className="relative grid size-16 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-glow">
-          <LogoMark className="size-8 text-primary-foreground [&_.fill-primary]:fill-primary-foreground [&_.stroke-primary]:stroke-primary-foreground" />
+        <div className="relative isolate grid size-24 place-items-center rounded-[1.75rem] text-primary-foreground">
+          <GlossFace />
+          <LogoMark className="size-11 [&_.fill-primary]:fill-primary-foreground [&_.stroke-primary]:stroke-primary-foreground" />
         </div>
       </div>
       {HUB.map((h) => {
@@ -354,16 +379,16 @@ export function ChannelHub({ className }: { className?: string }) {
         return (
           <div
             key={h.label}
-            className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5"
+            className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2"
             style={{
               left: `${50 + Math.cos(a) * R}%`,
               top: `${50 + Math.sin(a) * R}%`,
             }}
           >
-            <span className="grid size-11 place-items-center rounded-full border bg-card shadow-soft">
+            <span className="emboss grid size-14 place-items-center rounded-full">
               <h.icon className="size-5 text-primary" />
             </span>
-            <span className="whitespace-nowrap rounded-full bg-card/90 px-2 text-[11px] font-medium text-muted-foreground">
+            <span className="text-[13px] font-medium whitespace-nowrap">
               {h.label}
             </span>
           </div>
@@ -373,7 +398,7 @@ export function ChannelHub({ className }: { className?: string }) {
   );
 }
 
-/* ---------- ONDC checklist (sits on the forest band) ---------- */
+/* ---------- ONDC checklist ---------- */
 
 export function OndcChecklistVisual() {
   const items = [
@@ -384,39 +409,38 @@ export function OndcChecklistVisual() {
     "212 products categorised",
   ];
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur">
-      <div className="flex items-center justify-between">
-        <div className="text-sm font-semibold">Ready for ONDC</div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[oklch(0.82_0.15_140)]/15 px-2.5 py-1 text-xs font-medium text-[oklch(0.86_0.13_140)]">
-          <span className="size-1.5 rounded-full bg-[oklch(0.86_0.13_140)]" />{" "}
+    <div className="insert rounded-2xl p-6">
+      <div className="flex items-center justify-between gap-3">
+        <div className="text-lg font-medium">Ready for ONDC</div>
+        <span className="rounded-full bg-lime px-3 py-1 text-sm font-medium whitespace-nowrap text-lime-foreground">
           Live in Bengaluru
         </span>
       </div>
-      <ul className="mt-4 space-y-2.5">
-        {items.map((label) => (
+      <ul className="mt-3">
+        {items.map((label, i) => (
           <li
             key={label}
-            className="flex items-center gap-2.5 text-sm text-forest-foreground/80"
+            className={cn(
+              "flex items-center gap-3 py-3 text-[15px]",
+              i > 0 && "crease",
+            )}
           >
-            <span className="grid size-5 place-items-center rounded-full bg-[oklch(0.82_0.15_140)] text-forest">
-              <Check className="size-3" strokeWidth={3} />
-            </span>
+            <Check className="size-4 text-primary" strokeWidth={3} />
             {label}
           </li>
         ))}
       </ul>
-      <div className="mt-5 rounded-xl bg-black/25 p-3 font-mono text-[11px] leading-relaxed text-forest-foreground/60">
+      <div className="deboss mt-4 rounded-xl p-4 font-mono text-xs leading-relaxed text-muted-foreground [--well:#ebe6dc]">
         <div>
-          <span className="text-[oklch(0.86_0.13_140)]">on_search</span> →
-          paytm.com · 212 items
+          <span className="text-primary">on_search</span> → buyer app · 212
+          items
         </div>
         <div>
-          <span className="text-[oklch(0.86_0.13_140)]">on_confirm</span> →
-          order OB-7K3QX9 · ₹396
+          <span className="text-primary">on_confirm</span> → order OB-7K3QX9 ·
+          ₹396
         </div>
         <div>
-          <span className="text-[oklch(0.86_0.13_140)]">on_status</span> → Out
-          for delivery
+          <span className="text-primary">on_status</span> → Out for delivery
         </div>
       </div>
     </div>

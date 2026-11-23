@@ -11,7 +11,7 @@ const buttonVariants = cva(
       variant: {
         default:
           "bg-primary text-primary-foreground shadow-tactile hover:bg-primary/92 active:translate-y-px",
-        glow: "bg-primary text-primary-foreground shadow-glow hover:bg-primary/92 hover:-translate-y-px active:translate-y-0",
+        glow: "bg-lime text-lime-foreground shadow-xs hover:bg-lime/90 hover:-translate-y-px active:translate-y-0",
         destructive:
           "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:

@@ -28,9 +28,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         <div className="relative mx-auto w-full max-w-md">
           <p className="text-3xl leading-tight font-semibold tracking-tight text-balance">
             Scan the shelf. Tick the staples.{" "}
-            <span className="text-[oklch(0.86_0.13_140)]">
-              Sell everywhere.
-            </span>
+            <span className="text-lime">Sell everywhere.</span>
           </p>
           <p className="mt-3 text-forest-foreground/65">
             Built so a neighbourhood shop can put a thousand products online in

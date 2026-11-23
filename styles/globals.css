@@ -5,56 +5,65 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Onboarder design tokens: "kitchen garden".
-  Warm cream paper, forest-green ink for action, sage for soft surfaces, beige bands
-  for rhythm and a dark earth-brown for the occasional warm accent.
-  Contrast: primary on background 5.3:1, muted-foreground on background 5.0:1.
+  Onboarder brand.
+
+  Bone   #f1ede5  the board
+  Pine   #213f30  the ink, and the second stock
+  Lime   #ccff60  one accent: the thing to press, the thing that is live
+  Ink    #0d1712  type on bone
+
+  Geist throughout, medium for display, tracked tight.
+  Contrast: pine on bone 9.8, muted on bone 5.7, bone on pine 9.8, lime on pine 9.9.
 */
-:root {
-  --background: oklch(0.971 0.01 87.5);
-  --foreground: oklch(0.29 0.019 148);
-  --card: oklch(0.987 0.006 87.5);
-  --card-foreground: oklch(0.29 0.019 148);
-  --popover: oklch(0.99 0.005 87.5);
-  --popover-foreground: oklch(0.29 0.019 148);
-  --primary: oklch(0.519 0.129 144.3);
-  --primary-foreground: oklch(0.99 0.008 120);
-  --secondary: oklch(0.924 0.022 125);
-  --secondary-foreground: oklch(0.43 0.11 144);
-  --muted: oklch(0.941 0.011 82);
-  --muted-foreground: oklch(0.5 0.016 120);
-  --accent: oklch(0.935 0.024 130);
-  --accent-foreground: oklch(0.33 0.07 145);
+:root,
+.softtouch,
+.insert {
+  --background: #f1ede5;
+  --foreground: #0d1712;
+  --card: #faf8f3;
+  --card-foreground: #0d1712;
+  --popover: #fcfbf8;
+  --popover-foreground: #0d1712;
+  --primary: #213f30;
+  --primary-foreground: #f1ede5;
+  --secondary: #e3e4d3;
+  --secondary-foreground: #213f30;
+  --muted: #e8e3d8;
+  --muted-foreground: #575c54;
+  --accent: #e4e9cf;
+  --accent-foreground: #1a3226;
   --destructive: oklch(0.56 0.19 27);
   --destructive-foreground: oklch(0.99 0 0);
   --success: oklch(0.54 0.13 148);
   --success-foreground: oklch(0.99 0 0);
   --warning: oklch(0.74 0.14 78);
-  --border: oklch(0.895 0.015 85);
-  --input: oklch(0.87 0.016 85);
-  --ring: oklch(0.519 0.129 144.3);
+  --border: #dcd6c9;
+  --input: #cdc6b8;
+  --ring: #213f30;
 
   /* Extra brand tokens */
-  --sage: oklch(0.835 0.044 136.7);
-  --band: oklch(0.941 0.011 82);
-  --earth: oklch(0.3 0.04 29);
-  --forest: oklch(0.27 0.045 148);
-  --forest-foreground: oklch(0.95 0.015 100);
+  --sage: #b8c8a0;
+  --band: #e9e4da;
+  --lime: #ccff60;
+  --lime-foreground: #0d1712;
+  --earth: #33291f;
+  --forest: #213f30;
+  --forest-foreground: #f1ede5;
 
-  --chart-1: oklch(0.519 0.129 144.3);
-  --chart-2: oklch(0.76 0.09 135);
-  --chart-3: oklch(0.45 0.06 40);
-  --chart-4: oklch(0.74 0.12 80);
-  --chart-5: oklch(0.58 0.07 200);
+  --chart-1: #213f30;
+  --chart-2: #a3cf4e;
+  --chart-3: #7d6a52;
+  --chart-4: #d9a93a;
+  --chart-5: #5c8f86;
 
-  --sidebar: oklch(0.955 0.011 85);
-  --sidebar-foreground: oklch(0.31 0.019 148);
-  --sidebar-primary: oklch(0.519 0.129 144.3);
-  --sidebar-primary-foreground: oklch(0.99 0.008 120);
-  --sidebar-accent: oklch(0.92 0.02 120);
-  --sidebar-accent-foreground: oklch(0.29 0.04 148);
-  --sidebar-border: oklch(0.895 0.015 85);
-  --sidebar-ring: oklch(0.519 0.129 144.3);
+  --sidebar: #ebe6dc;
+  --sidebar-foreground: #1a241e;
+  --sidebar-primary: #213f30;
+  --sidebar-primary-foreground: #f1ede5;
+  --sidebar-accent: #dfdccd;
+  --sidebar-accent-foreground: #13241b;
+  --sidebar-border: #dcd6c9;
+  --sidebar-ring: #213f30;
 
   --radius: 0.625rem;
 
@@ -66,8 +75,8 @@
   --chart-foreground-muted: var(--muted-foreground);
   --chart-line-primary: var(--chart-1);
   --chart-line-secondary: var(--chart-2);
-  --chart-crosshair: oklch(0.43 0.1 145);
-  --chart-grid: oklch(0.9 0.014 85);
+  --chart-crosshair: #213f30;
+  --chart-grid: #e0dacd;
   --chart-brush-border: var(--chart-grid);
   --chart-tooltip-background: var(--popover);
   --chart-tooltip-foreground: var(--popover-foreground);
@@ -99,60 +108,60 @@
   --chart-indicator-secondary-color: var(--muted);
   --chart-marker-badge-background: var(--foreground);
   --chart-marker-badge-foreground: var(--background);
-  --chart-segment-background: oklch(0.52 0.13 144 / 0.07);
-  --chart-segment-line: oklch(0.52 0.13 144 / 0.3);
+  --chart-segment-background: rgb(33 63 48 / 0.07);
+  --chart-segment-line: rgb(33 63 48 / 0.3);
 }
 
 .dark {
-  --background: oklch(0.185 0.012 150);
-  --foreground: oklch(0.95 0.01 100);
-  --card: oklch(0.215 0.014 150);
-  --card-foreground: oklch(0.95 0.01 100);
-  --popover: oklch(0.22 0.014 150);
-  --popover-foreground: oklch(0.95 0.01 100);
-  --primary: oklch(0.7 0.15 145);
-  --primary-foreground: oklch(0.18 0.03 148);
-  --secondary: oklch(0.27 0.03 145);
-  --secondary-foreground: oklch(0.85 0.08 140);
-  --muted: oklch(0.25 0.014 150);
-  --muted-foreground: oklch(0.71 0.018 120);
-  --accent: oklch(0.28 0.03 145);
-  --accent-foreground: oklch(0.92 0.04 130);
+  --background: #13231b;
+  --foreground: #f1ede5;
+  --card: #1a2f24;
+  --card-foreground: #f1ede5;
+  --popover: #1d3428;
+  --popover-foreground: #f1ede5;
+  --primary: #ccff60;
+  --primary-foreground: #0d1712;
+  --secondary: #284636;
+  --secondary-foreground: #dff0b8;
+  --muted: #20382b;
+  --muted-foreground: #a9b5aa;
+  --accent: #2a4838;
+  --accent-foreground: #f1ede5;
   --destructive: oklch(0.65 0.19 25);
   --destructive-foreground: oklch(0.99 0 0);
   --success: oklch(0.72 0.14 148);
   --success-foreground: oklch(0.17 0.03 148);
   --warning: oklch(0.8 0.13 80);
-  --border: oklch(0.3 0.016 150);
-  --input: oklch(0.34 0.016 150);
-  --ring: oklch(0.7 0.15 145);
+  --border: #2d4a3a;
+  --input: #385645;
+  --ring: #ccff60;
 
-  --sage: oklch(0.42 0.05 140);
-  --band: oklch(0.21 0.014 150);
-  --earth: oklch(0.85 0.03 60);
-  --forest: oklch(0.15 0.02 150);
-  --forest-foreground: oklch(0.95 0.015 100);
+  --sage: #4f6b4b;
+  --band: #172a20;
+  --earth: #d9c7ac;
+  --forest: #0d1a13;
+  --forest-foreground: #f1ede5;
 
-  --chart-1: oklch(0.7 0.15 145);
-  --chart-2: oklch(0.55 0.08 140);
-  --chart-3: oklch(0.72 0.06 50);
-  --chart-4: oklch(0.8 0.12 80);
-  --chart-5: oklch(0.7 0.07 200);
+  --chart-1: #ccff60;
+  --chart-2: #5f8f6f;
+  --chart-3: #c9ae86;
+  --chart-4: #e6bd57;
+  --chart-5: #86b8af;
 
-  --sidebar: oklch(0.2 0.013 150);
-  --sidebar-foreground: oklch(0.93 0.01 100);
-  --sidebar-primary: oklch(0.7 0.15 145);
-  --sidebar-primary-foreground: oklch(0.18 0.03 148);
-  --sidebar-accent: oklch(0.26 0.02 148);
-  --sidebar-accent-foreground: oklch(0.95 0.01 100);
-  --sidebar-border: oklch(0.28 0.015 150);
-  --sidebar-ring: oklch(0.7 0.15 145);
+  --sidebar: #162820;
+  --sidebar-foreground: #ebe7de;
+  --sidebar-primary: #ccff60;
+  --sidebar-primary-foreground: #0d1712;
+  --sidebar-accent: #244032;
+  --sidebar-accent-foreground: #f1ede5;
+  --sidebar-border: #294536;
+  --sidebar-ring: #ccff60;
   --chart-positive: oklch(0.72 0.14 148);
   --chart-negative: oklch(0.65 0.19 25);
-  --chart-crosshair: oklch(0.75 0.1 145);
-  --chart-grid: oklch(0.29 0.014 150);
-  --chart-segment-background: oklch(0.7 0.15 145 / 0.12);
-  --chart-segment-line: oklch(0.7 0.15 145 / 0.35);
+  --chart-crosshair: #b9e65c;
+  --chart-grid: #2a4536;
+  --chart-segment-background: rgb(204 255 96 / 0.12);
+  --chart-segment-line: rgb(204 255 96 / 0.35);
 }
 
 @theme inline {
@@ -180,6 +189,8 @@
   --color-ring: var(--ring);
   --color-sage: var(--sage);
   --color-band: var(--band);
+  --color-lime: var(--lime);
+  --color-lime-foreground: var(--lime-foreground);
   --color-earth: var(--earth);
   --color-forest: var(--forest);
   --color-forest-foreground: var(--forest-foreground);
@@ -204,7 +215,7 @@
   --radius-2xl: calc(var(--radius) + 8px);
 
   --font-sans:
-    var(--font-montserrat), var(--font-devanagari), ui-sans-serif, system-ui,
+    var(--font-geist), var(--font-devanagari), ui-sans-serif, system-ui,
     sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
@@ -323,7 +334,7 @@
   h1,
   h2,
   h3 {
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
   }
   ::selection {
     background: color-mix(in oklch, var(--primary) 22%, transparent);
@@ -350,8 +361,8 @@
 
 /*
   Tactile buttons, after the reference: a soft inner highlight, a crisp ring in a
-  deeper shade, and a green glow beneath. `shadow-tactile` is the everyday version
-  (dashboard), `shadow-glow` adds the marketing lift.
+  deeper shade, and a soft shadow beneath.
+
 */
 @utility shadow-tactile {
   box-shadow:
@@ -359,14 +370,6 @@
     inset 0 -1px 0 0 rgb(0 0 0 / 0.12),
     0 0 0 1px color-mix(in oklch, var(--primary) 82%, black),
     0 1px 2px 0 color-mix(in oklch, var(--primary) 30%, transparent);
-}
-@utility shadow-glow {
-  box-shadow:
-    inset 0 1px 8px 0 rgb(255 255 255 / 0.12),
-    inset 0 1px 0 0 rgb(255 255 255 / 0.25),
-    0 0 0 2px color-mix(in oklch, var(--primary) 88%, black),
-    0 8px 22px 0 color-mix(in oklch, var(--primary) 38%, transparent),
-    0 3px 5px 0 color-mix(in oklch, var(--primary) 18%, transparent);
 }
 @utility shadow-soft {
   box-shadow:
@@ -403,6 +406,263 @@
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/*
+  Packaging: the marketing site as one box in two stocks.
+
+  .softtouch  bone board, the page itself
+  .pine       pine board, for panels
+  .insert     a sheet laid in a pine panel; same tokens as the page
+
+  Both stocks are soft-touch laminate: matte, faint tooth, no outlines. Depth comes from
+  how board is worked (crease, deboss, emboss). Display type is raised spot UV
+  (components/marketing/gloss): pine varnish on bone, bone varnish on pine, lime on the
+  one thing to press. Pattern is blind varnish on pine only.
+
+  The page ignores the dark theme on purpose: a box does not have one.
+*/
+.softtouch,
+.insert {
+  --gloss-ink: pine;
+  --gloss-a: #213f30;
+  --gloss-b: #67927a;
+  --crease-dark: #d3ccbd;
+  --crease-light: #fdfcf9;
+  --emboss-hi: #fdfcf9;
+  --emboss-lo: #f7f4ed;
+  --emboss-shadow: rgb(43 38 26 / 0.14);
+  --well: rgb(67 58 38 / 0.07);
+  --well-shade: rgb(67 58 38 / 0.16);
+  color-scheme: light;
+}
+.pine {
+  --background: #213f30;
+  --foreground: #f1ede5;
+  --card: #284838;
+  --card-foreground: #f1ede5;
+  --primary: #ccff60;
+  --primary-foreground: #0d1712;
+  --secondary: #2d4d3c;
+  --secondary-foreground: #f1ede5;
+  --muted: #284838;
+  --muted-foreground: #b3beb1;
+  --accent: #305140;
+  --accent-foreground: #f1ede5;
+  --border: #365745;
+  --ring: #ccff60;
+  --gloss-ink: bone;
+  --gloss-a: #dcd8cd;
+  --gloss-b: #ffffff;
+  --crease-dark: #172e23;
+  --crease-light: #325341;
+  --emboss-hi: #2c4d3c;
+  --emboss-lo: #264636;
+  --emboss-shadow: rgb(6 16 11 / 0.4);
+  --well: rgb(8 22 15 / 0.28);
+  --well-shade: rgb(6 16 11 / 0.5);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--foreground);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")
+    0 0 / 180px,
+    #213f30;
+}
+.softtouch {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  min-height: 100dvh;
+  color: var(--foreground);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .26 0 0 0 0 .18 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")
+    0 0 / 180px,
+    #f1ede5;
+}
+html:has(.softtouch) {
+  background: #f1ede5;
+  color-scheme: light;
+}
+.softtouch ::selection {
+  background: #ccff60;
+  color: #0d1712;
+  -webkit-text-fill-color: #0d1712;
+}
+
+/* A scored fold: compressed fibre on one side, light catching the lip on the other. */
+@utility crease {
+  box-shadow:
+    inset 0 1px 0 var(--crease-light),
+    0 -1px 0 var(--crease-dark);
+}
+/* Pressed into the board. */
+@utility deboss {
+  background: var(--well);
+  box-shadow:
+    inset 0 2px 5px var(--well-shade),
+    0 1px 0 var(--crease-light);
+}
+/* Pushed up from behind. */
+@utility emboss {
+  background: linear-gradient(var(--emboss-hi), var(--emboss-lo));
+  box-shadow:
+    inset 0 1px 0 var(--crease-light),
+    0 1px 2px var(--emboss-shadow),
+    0 12px 28px -14px var(--emboss-shadow);
+}
+.insert {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow:
+    0 1px 2px rgb(6 16 11 / 0.3),
+    0 18px 36px -16px rgb(6 16 11 / 0.6);
+}
+
+.emboss > .insert,
+.emboss > * > .insert {
+  box-shadow:
+    0 0 0 1px rgb(67 58 38 / 0.08),
+    0 1px 2px rgb(67 58 38 / 0.1);
+}
+
+/*
+  Logos slide out of focus as well as out of sight. No mask on the strip itself: that
+  would cut the blur off from the board behind it, leaving the sharp logo showing through.
+*/
+.logo-strip {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding-block: 1.25rem;
+  margin-block: -1.25rem;
+  overflow: hidden;
+}
+.logo-strip-edge {
+  --edge: to right;
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: min(8rem, 26%);
+  pointer-events: none;
+  background: linear-gradient(var(--edge), #f1ede5 4%, transparent 70%);
+}
+.logo-strip-edge-end {
+  --edge: to left;
+  left: auto;
+  right: 0;
+}
+.logo-strip-edge::before,
+.logo-strip-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(1.5px);
+  mask-image: linear-gradient(var(--edge), black 60%, transparent);
+}
+.logo-strip-edge::after {
+  backdrop-filter: blur(5px);
+  mask-image: linear-gradient(var(--edge), black 25%, transparent 65%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-strip {
+    overflow-x: auto;
+  }
+  .logo-strip > div {
+    animation: none;
+  }
+}
+
+/* ---- Spot gloss ---- */
+.gloss {
+  position: relative;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  /* Varnish is laid glyph by glyph, so the text beneath must not merge any. */
+  font-feature-settings:
+    "kern",
+    "liga" 0;
+}
+.gloss-text {
+  display: block;
+  /* room for descenders: the clipped fill stops at the box, tight leading does not */
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+  /* Until the varnish is lit (or where it cannot be), a printed approximation. */
+  background: linear-gradient(
+    112deg,
+    var(--gloss-a) 44%,
+    var(--gloss-b) 45%,
+    var(--gloss-b) 58%,
+    var(--gloss-a) 59%
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+[data-lit] > .gloss-text {
+  background: none;
+}
+.gloss-canvas {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+.gloss-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  color: #0d1712;
+  background: #ccff60;
+  outline: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gloss-button:has([data-lit]) {
+  background: none;
+}
+.gloss-button:hover {
+  transform: translateY(-1px);
+}
+.gloss-button:active {
+  transform: translateY(1px);
+}
+.gloss-button:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active), print {
+  .gloss-canvas {
+    display: none;
+  }
+  .gloss-text {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+@media (prefers-contrast: more) {
+  .gloss-canvas {
+    display: none;
+  }
+  .gloss .gloss-text {
+    background: none;
+    -webkit-text-fill-color: var(--foreground);
+  }
+  .gloss-button:has([data-lit]) {
+    background: #ccff60;
   }
 }
 

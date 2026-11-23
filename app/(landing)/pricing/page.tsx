@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FAQS } from "@/components/marketing/faq-data";
+import { Gloss } from "@/components/marketing/gloss/gloss";
 import { PricingCards } from "@/components/marketing/pricing";
 
 export const metadata: Metadata = {
@@ -12,7 +13,12 @@ export default function PricingPage() {
   return (
     <div className="container py-20">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-4xl font-semibold sm:text-5xl">Pricing</h1>
+        <Gloss
+          as="h1"
+          className="text-[2.75rem] leading-none text-balance sm:text-6xl"
+        >
+          Pricing
+        </Gloss>
         <p className="mt-4 text-lg text-muted-foreground">
           A flat plan, never a cut of your sales. ONDC and your WhatsApp
           storefront are included on every plan.

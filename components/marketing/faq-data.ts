@@ -5,7 +5,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What is ONDC and why should I care?",
-    a: "The Open Network for Digital Commerce is a government-backed network that lets any shop be found from many shopping apps at once: Paytm, PhonePe Pincode, Magicpin and others. Instead of joining one marketplace, you join the network. Onboarder is your seller app on ONDC, so your catalog is served to buyers searching in your area and their orders arrive in your Onboarder dashboard.",
+    a: "The Open Network for Digital Commerce is a government-backed network that lets any shop be found from many shopping apps at once: Snapdeal, DigiHaat, Mystore and others. Instead of joining one marketplace, you join the network. Onboarder is your seller app on ONDC, so your catalog is served to buyers searching in your area and their orders arrive in your Onboarder dashboard.",
   },
   {
     q: "Does Onboarder take a commission on my sales?",

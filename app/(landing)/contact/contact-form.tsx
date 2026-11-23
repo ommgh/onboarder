@@ -15,7 +15,7 @@ export function ContactForm() {
   );
   if (state.ok) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border bg-card p-10 text-center">
+      <div className="flex flex-col items-center justify-center emboss rounded-3xl p-10 text-center">
         <CheckCircle2 className="size-10 text-success" />
         <h2 className="mt-4 text-xl font-semibold">Message sent</h2>
         <p className="mt-1 text-muted-foreground">
@@ -25,7 +25,7 @@ export function ContactForm() {
     );
   }
   return (
-    <form action={action} className="space-y-4 rounded-2xl border bg-card p-6">
+    <form action={action} className="emboss space-y-4 rounded-3xl p-6 sm:p-7">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Name" htmlFor="name">
           <Input id="name" name="name" required autoComplete="name" />

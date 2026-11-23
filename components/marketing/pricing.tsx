@@ -1,5 +1,7 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
+import { Gloss } from "@/components/marketing/gloss/gloss";
+import { GlossButton } from "@/components/marketing/gloss/shapes";
 import { Button } from "@/components/ui/button";
 import { PLAN_LIMITS, PLAN_PRICES } from "@/lib/plans";
 import { cn } from "@/lib/utils";
@@ -48,7 +50,7 @@ const PLANS = [
 
 export function PricingCards() {
   return (
-    <div className="grid items-center gap-4 lg:grid-cols-3">
+    <div className="grid gap-5 lg:grid-cols-3">
       {PLANS.map((p) => {
         const l = PLAN_LIMITS[p.id];
         const price = PLAN_PRICES[p.id];
@@ -56,27 +58,26 @@ export function PricingCards() {
           <div
             key={p.id}
             className={cn(
-              "relative flex flex-col rounded-2xl border bg-card p-6",
-              p.featured &&
-                "border-primary/50 shadow-soft ring-4 ring-primary/5 lg:py-9",
+              "relative flex flex-col rounded-3xl p-7",
+              p.featured ? "pine lg:-my-4 lg:py-11" : "emboss",
             )}
           >
-            {p.featured ? (
-              <span className="absolute top-6 right-6 rounded-full border border-sage/60 bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
-                Most popular
-              </span>
-            ) : null}
-            <div className="text-lg font-semibold">{l.label}</div>
+            <div className="flex items-center justify-between gap-3">
+              <div className="text-lg font-medium">{l.label}</div>
+              {p.featured ? (
+                <span className="rounded-full bg-lime px-3 py-1 text-sm font-medium text-lime-foreground">
+                  Most popular
+                </span>
+              ) : null}
+            </div>
             <p className="mt-1 text-sm text-muted-foreground">{p.blurb}</p>
             <div className="mt-6 flex items-baseline gap-1.5">
-              <span className="text-4xl font-semibold tabular">
-                {price.amount}
-              </span>
+              <Gloss className="text-5xl leading-none">{price.amount}</Gloss>
               <span className="text-sm text-muted-foreground">
                 {price.period}
               </span>
             </div>
-            <ul className="mt-6 space-y-2.5 border-t pt-6 text-sm">
+            <ul className="mt-7 mb-9 space-y-3 crease pt-7 text-[15px]">
               {[
                 `${n(l.products)} products`,
                 `${n(l.aiCredits)} AI credits a month`,
@@ -90,14 +91,18 @@ export function PricingCards() {
                 </li>
               ))}
             </ul>
-            <Button
-              asChild
-              size="lg"
-              variant={p.featured ? "glow" : "secondary"}
-              className="mt-8"
-            >
-              <Link href={p.href}>{p.cta}</Link>
-            </Button>
+            {p.featured ? (
+              <GlossButton href={p.href} className="mt-auto">
+                {p.cta}
+              </GlossButton>
+            ) : (
+              <Button
+                asChild
+                className="mt-auto h-12 rounded-full text-base [box-shadow:none]"
+              >
+                <Link href={p.href}>{p.cta}</Link>
+              </Button>
+            )}
           </div>
         );
       })}
