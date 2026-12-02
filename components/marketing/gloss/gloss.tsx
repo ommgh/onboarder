@@ -29,9 +29,9 @@ function useVarnish(
     const engine = el && cv && getEngine();
     if (!el || !cv || !engine) return;
     let live = true;
-    const press = () => live && engine.press(cv, make.current(el, cv));
-    engine.add(cv, make.current(el, cv), () => el.setAttribute("data-lit", ""));
-    const ro = new ResizeObserver(press);
+    // The engine lays the varnish when the element nears the viewport, not here.
+    engine.add(cv, el, () => make.current(el, cv));
+    const ro = new ResizeObserver(() => engine.invalidate(cv));
     // Text must be measured in its real face, not the fallback.
     document.fonts.ready.then(() => {
       if (live) ro.observe(el);
@@ -40,7 +40,6 @@ function useVarnish(
       live = false;
       ro.disconnect();
       engine.remove(cv);
-      el.removeAttribute("data-lit");
     };
   }, []);
 

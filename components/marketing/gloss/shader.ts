@@ -1,10 +1,18 @@
 /*
-  Raised spot-UV, lit per pixel.
+  Raised spot-UV, lit per pixel, in two passes.
 
-  The mask texture carries the printed shape three ways:
+  BAKE runs once when the varnish is laid (and again on resize). It reads the printed
+  shape three ways:
     R  crisp coverage
     G  tight blur: the rounded shoulder where the varnish meets the board
     B  wide blur: the slight dome of a thick pour, and the contact shadow outside it
+  and writes the surface the lamp will see:
+    R  coverage
+    GB surface normal (x, y), square-root companded so 8 bits keep the faint orange peel
+    A  the wide blur, for the contact shadow
+
+  LIGHT runs every frame the lamp moves. Everything that does not depend on the lamp
+  (height field, finite differences, orange-peel noise) has already been paid for.
 
   Light is one strip lamp per page, positioned in viewport pixels, so every varnished
   thing on screen catches the same reflection at the same moment.
@@ -15,23 +23,7 @@ varying vec2 v;
 void main() { v = p * 0.5 + 0.5; v.y = 1.0 - v.y; gl_Position = vec4(p, 0.0, 1.0); }
 `;
 
-export const FRAG = `
-precision highp float;
-varying vec2 v;
-uniform sampler2D uMask;
-uniform vec2 uSize;    // css px
-uniform vec2 uOrigin;  // canvas position in the viewport, css px
-uniform vec2 uView;    // viewport, css px
-uniform vec2 uLight;   // lamp, viewport css px
-uniform vec2 uProfile; // shoulder and dome height, css px
-uniform float uStep;   // finite-difference step, css px
-uniform float uBlind;  // 1 = clear varnish with no ink under it
-uniform float uDeep;   // how much darker clear varnish turns the board when unlit
-uniform vec3 uInkLo;
-uniform vec3 uInkHi;
-uniform vec3 uGlow;    // what the lamp looks like mirrored in this varnish
-uniform float uShade;  // how dark the contact shadow reads on this board
-
+const NOISE = `
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
@@ -39,6 +31,16 @@ float noise(vec2 p) {
   return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x),
              mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
 }
+`;
+
+export const BAKE = `
+precision highp float;
+varying vec2 v;
+uniform sampler2D uMask;
+uniform vec2 uSize;    // css px
+uniform vec2 uProfile; // shoulder and dome height, css px
+uniform float uStep;   // finite-difference step, css px
+${NOISE}
 // Cured varnish is never dead flat; printers call the ripple orange peel.
 float peel(vec2 p) { return noise(p / 11.0) * 0.6 + noise(p / 31.0 + 7.0) * 2.2; }
 
@@ -47,26 +49,56 @@ float height(vec2 px) {
   return m.g * uProfile.x + m.b * uProfile.y;
 }
 
+vec2 enc(vec2 x) { return 0.5 + 0.5 * sign(x) * sqrt(min(abs(x), 1.0)); }
+
 void main() {
-  vec2 px = v * uSize;
-  vec2 vp = uOrigin + px;
-  vec3 m = texture2D(uMask, v).rgb;
-
-  // Soft contact shadow, thrown away from the lamp.
-  vec2 away = vp - uLight;
-  away = away / max(length(away), 1.0);
-  float lift = 0.3 + uProfile.x * 0.55;
-  float sh = texture2D(uMask, (px - (away + vec2(0.0, 0.6)) * lift) / uSize).b;
-  float shadow = clamp(sh * 1.15, 0.0, 1.0) * (1.0 - m.r) * uShade;
-
-  if (m.r < 0.004) { gl_FragColor = vec4(0.0, 0.0, 0.0, shadow); return; }
-
+  // Framebuffer rows run bottom-up: flip so the baked map reads like the mask.
+  vec2 uv = vec2(v.x, 1.0 - v.y);
+  vec2 px = uv * uSize;
+  vec3 m = texture2D(uMask, uv).rgb;
   float e = uStep;
   vec2 grad = vec2(height(px + vec2(e, 0)) - height(px - vec2(e, 0)),
                    height(px + vec2(0, e)) - height(px - vec2(0, e))) / (2.0 * e);
   vec2 rip = vec2(peel(px + vec2(1, 0)) - peel(px - vec2(1, 0)),
                   peel(px + vec2(0, 1)) - peel(px - vec2(0, 1))) * 0.5;
   vec3 n = normalize(vec3(-grad + rip * 0.16, 1.0));
+  gl_FragColor = vec4(m.r, enc(n.xy), m.b);
+}
+`;
+
+export const LIGHT = `
+precision highp float;
+varying vec2 v;
+uniform sampler2D uMap;
+uniform vec2 uSize;    // css px
+uniform vec2 uOrigin;  // canvas position in the viewport, css px
+uniform vec2 uView;    // viewport, css px
+uniform vec2 uLight;   // lamp, viewport css px
+uniform float uLift;   // how far the contact shadow is thrown, css px
+uniform float uBlind;  // 1 = clear varnish with no ink under it
+uniform float uDeep;   // how much darker clear varnish turns the board when unlit
+uniform vec3 uInkLo;
+uniform vec3 uInkHi;
+uniform vec3 uGlow;    // what the lamp looks like mirrored in this varnish
+uniform float uShade;  // how dark the contact shadow reads on this board
+${NOISE}
+vec2 dec(vec2 e) { vec2 t = e * 2.0 - 1.0; return sign(t) * t * t; }
+
+void main() {
+  vec2 px = v * uSize;
+  vec2 vp = uOrigin + px;
+  vec4 m = texture2D(uMap, v);
+
+  // Soft contact shadow, thrown away from the lamp.
+  vec2 away = vp - uLight;
+  away = away / max(length(away), 1.0);
+  float sh = texture2D(uMap, (px - (away + vec2(0.0, 0.6)) * uLift) / uSize).a;
+  float shadow = clamp(sh * 1.15, 0.0, 1.0) * (1.0 - m.r) * uShade;
+
+  if (m.r < 0.004) { gl_FragColor = vec4(0.0, 0.0, 0.0, shadow); return; }
+
+  vec2 nxy = dec(m.gb);
+  vec3 n = vec3(nxy, sqrt(max(1.0 - dot(nxy, nxy), 0.0)));
 
   vec2 c = uView * 0.5;
   vec3 V = normalize(vec3(c - vp, 1150.0));
